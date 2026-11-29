@@ -201,7 +201,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
             {desc ? (
               <div className="mt-5">
                 <h2 className="text-lg font-bold text-slate-900">{t(dict, 'product.description')}</h2>
-                <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-600">{desc}</p>
+                <p className="mt-2 line-clamp-3 whitespace-pre-line leading-relaxed text-slate-600">{desc}</p>
               </div>
             ) : null}
 
@@ -229,6 +229,35 @@ export default async function ProductPage({ params }: { params: { slug: string }
             </div>
           </div>
         </div>
+
+        {/* Full description & usage */}
+        {desc ? (
+          <section className="mt-12">
+            <div className="rounded-3xl border border-brand-100 bg-white p-6 shadow-soft md:p-8">
+              <div className="flex items-center gap-2">
+                <span className="h-1 w-8 rounded-full bg-copper-gradient" />
+                <h2 className="font-display text-xl font-extrabold text-ink-900">
+                  {locale === 'ar' ? 'الشرح وطريقة الاستخدام' : locale === 'fr' ? "Explication et mode d'emploi" : 'How it works & how to use'}
+                </h2>
+              </div>
+              <div className="mt-5 grid gap-6 lg:grid-cols-2">
+                <div className="whitespace-pre-line leading-relaxed text-slate-600">{desc}</div>
+                {images.length > 0 ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    {images.map((img, i) => (
+                      <img
+                        key={i}
+                        src={img}
+                        alt={title}
+                        className="aspect-square w-full rounded-2xl border border-slate-100 object-cover"
+                      />
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* Reviews */}
         <section className="mt-12">
