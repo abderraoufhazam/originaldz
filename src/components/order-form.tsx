@@ -190,8 +190,8 @@ export default function OrderForm({ product, wilayas, locale }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="text-lg font-extrabold text-slate-900">{t(dict, 'common.orderNow')}</h3>
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h3 className="text-base font-extrabold text-slate-900">{t(dict, 'common.orderNow')}</h3>
       <div className="mt-1 flex items-center gap-2 text-sm text-brand-700">
         <span>✓</span>
         <span>{t(dict, 'common.cod')}</span>
@@ -199,7 +199,7 @@ export default function OrderForm({ product, wilayas, locale }: Props) {
         <span>🚚 World Express</span>
       </div>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-4 space-y-3">
         {/* Quantity */}
         <div>
           <label className="mb-1 block text-sm font-semibold text-slate-700">

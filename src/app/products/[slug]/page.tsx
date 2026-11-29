@@ -101,133 +101,119 @@ export default async function ProductPage({ params }: { params: { slug: string }
           <span className="text-slate-700">{title}</span>
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Gallery column */}
-          <div>
-            <div className="lg:sticky lg:top-24">
-              <Gallery images={images} alt={title} />
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <TrustBadge icon="💵">{t(dict, 'common.cod')}</TrustBadge>
-                <TrustBadge icon="🚚">World Express</TrustBadge>
-                <TrustBadge icon="↩️">{t(dict, 'form.weCall')}</TrustBadge>
-              </div>
-              {product.video_url ? (
-                <video
-                  src={product.video_url}
-                  controls
-                  className="mt-4 w-full rounded-2xl border border-slate-200 bg-black"
-                />
-              ) : null}
+        {/* Header: category + title + rating */}
+        <div className="flex flex-wrap items-center gap-2">
+          {product.category ? (
+            <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800">
+              {product.category}
+            </span>
+          ) : null}
+          {bestSeller ? (
+            <span className="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white">
+              🔥 الأكثر مبيعًا
+            </span>
+          ) : null}
+        </div>
+
+        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">{title}</h1>
+
+        <div className="mt-2 flex items-center gap-3">
+          {avgRating > 0 ? (
+            <span className="text-sm text-amber-500">
+              {'★'.repeat(avgRating)}
+              {'☆'.repeat(5 - avgRating)}
+            </span>
+          ) : null}
+          {testimonials.length > 0 ? (
+            <span className="text-sm text-slate-500">
+              {testimonials.length} {t(dict, 'product.reviews')}
+            </span>
+          ) : null}
+        </div>
+
+        {/* Main: images (smaller) + order form (compact) */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {/* Gallery (smaller) */}
+          <div className="mx-auto w-full max-w-md">
+            <Gallery images={images} alt={title} />
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <TrustBadge icon="💵">{t(dict, 'common.cod')}</TrustBadge>
+              <TrustBadge icon="🚚">World Express</TrustBadge>
+              <TrustBadge icon="↩️">{t(dict, 'form.weCall')}</TrustBadge>
             </div>
+            {product.video_url ? (
+              <video
+                src={product.video_url}
+                controls
+                className="mt-4 w-full rounded-2xl border border-slate-200 bg-black"
+              />
+            ) : null}
           </div>
 
-          {/* Info + order form column */}
+          {/* Order form (compact) */}
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              {product.category ? (
-                <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800">
-                  {product.category}
-                </span>
-              ) : null}
-              {bestSeller ? (
-                <span className="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white">
-                  🔥 الأكثر مبيعًا
-                </span>
-              ) : null}
-            </div>
-
-            <h1 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">{title}</h1>
-
-            <div className="mt-3 flex items-center gap-3">
-              {avgRating > 0 ? (
-                <span className="text-sm text-amber-500">
-                  {'★'.repeat(avgRating)}
-                  {'☆'.repeat(5 - avgRating)}
-                </span>
-              ) : null}
-              {testimonials.length > 0 ? (
-                <span className="text-sm text-slate-500">
-                  {testimonials.length} {t(dict, 'product.reviews')}
-                </span>
-              ) : null}
-            </div>
-
-            {/* Price block */}
-            <div className="mt-4 flex flex-wrap items-end gap-3">
-              <span className="text-4xl font-extrabold text-brand-800">{formatPrice(product.price, locale)}</span>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              <span className="text-2xl font-extrabold text-brand-800">{formatPrice(product.price, locale)}</span>
               {onSale ? (
                 <>
-                  <span className="text-xl text-slate-400 line-through">
+                  <span className="text-lg text-slate-400 line-through">
                     {formatPrice(product.compare_at_price!, locale)}
                   </span>
-                  <span className="rounded-full bg-accent-500 px-3 py-1 text-sm font-extrabold text-white">
+                  <span className="rounded-full bg-accent-500 px-2.5 py-0.5 text-xs font-extrabold text-white">
                     −{Math.round((save / product.compare_at_price!) * 100)}%
                   </span>
                 </>
               ) : null}
             </div>
             {onSale ? (
-              <p className="mt-1 text-sm font-semibold text-accent-600">
+              <p className="mb-3 text-sm font-semibold text-accent-600">
                 {t(dict, 'product.youSave', { n: formatPrice(save, locale) })}
               </p>
             ) : null}
 
-            {/* Stock */}
-            <div className="mt-4">
-              {out ? (
-                <span className="inline-block rounded-xl bg-slate-200 px-4 py-2 font-bold text-slate-700">
-                  {t(dict, 'product.outOfStock')}
-                </span>
-              ) : lowStock ? (
-                <span className="inline-block rounded-xl bg-red-50 px-4 py-2 text-sm font-bold text-red-600">
-                  🔥 {t(dict, 'product.stockLeft', { n: product.stock })}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-green-700">
-                  <span className="h-2 w-2 rounded-full bg-green-500" />
-                  {t(dict, 'common.cod')}
-                </span>
-              )}
-            </div>
-
-            {/* Bundle */}
-            {product.bundle_min > 0 && product.bundle_discount > 0 ? (
-              <div className="mt-4 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-800">
-                🎉 {t(dict, 'product.bundleNote', { p: product.bundle_discount, n: product.bundle_min })}
+            {!out ? (
+              <OrderForm product={product} wilayas={WILAYAS} locale={locale} />
+            ) : (
+              <div className="rounded-2xl border border-slate-200 p-6 text-center font-semibold text-slate-500">
+                {t(dict, 'product.outOfStock')}
               </div>
-            ) : null}
+            )}
 
-            {/* Description */}
-            {desc ? (
-              <div className="mt-5">
-                <h2 className="text-lg font-bold text-slate-900">{t(dict, 'product.description')}</h2>
-                <p className="mt-2 line-clamp-3 whitespace-pre-line leading-relaxed text-slate-600">{desc}</p>
-              </div>
-            ) : null}
-
-            {/* Order form */}
-            <div className="mt-6">
-              {!out ? (
-                <OrderForm product={product} wilayas={WILAYAS} locale={locale} />
-              ) : (
-                <div className="rounded-2xl border border-slate-200 p-6 text-center font-semibold text-slate-500">
-                  {t(dict, 'product.outOfStock')}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-3 flex items-center justify-between">
               <ShareButton locale={locale} title={title} />
               <div className="flex items-center gap-2">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(`https://www.originaldz.online/products/${params.slug}`)}`}
                   alt="QR"
-                  className="h-14 w-14 rounded-lg border border-slate-200"
+                  className="h-12 w-12 rounded-lg border border-slate-200"
                 />
                 <span className="text-xs font-semibold text-slate-500">امسح للطلب 📱</span>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Stock & bundle */}
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {out ? (
+            <span className="inline-block rounded-xl bg-slate-200 px-4 py-2 font-bold text-slate-700">
+              {t(dict, 'product.outOfStock')}
+            </span>
+          ) : lowStock ? (
+            <span className="inline-block rounded-xl bg-red-50 px-4 py-2 text-sm font-bold text-red-600">
+              🔥 {t(dict, 'product.stockLeft', { n: product.stock })}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-green-700">
+              <span className="h-2 w-2 rounded-full bg-green-500" />
+              {t(dict, 'common.cod')}
+            </span>
+          )}
+          {product.bundle_min > 0 && product.bundle_discount > 0 ? (
+            <div className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-800">
+              🎉 {t(dict, 'product.bundleNote', { p: product.bundle_discount, n: product.bundle_min })}
+            </div>
+          ) : null}
         </div>
 
         {/* Full description & usage */}
