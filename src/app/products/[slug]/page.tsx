@@ -136,11 +136,6 @@ export default async function ProductPage({ params }: { params: { slug: string }
           {/* Gallery (smaller) */}
           <div className="mx-auto w-full max-w-md">
             <Gallery images={images} alt={title} />
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              <TrustBadge icon="💵">{t(dict, 'common.cod')}</TrustBadge>
-              <TrustBadge icon="🚚">World Express</TrustBadge>
-              <TrustBadge icon="↩️">{t(dict, 'form.weCall')}</TrustBadge>
-            </div>
             {product.video_url ? (
               <video
                 src={product.video_url}
@@ -189,6 +184,12 @@ export default async function ProductPage({ params }: { params: { slug: string }
                 />
                 <span className="text-xs font-semibold text-slate-500">امسح للطلب 📱</span>
               </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <TrustBadge icon="💵">{t(dict, 'common.cod')}</TrustBadge>
+              <TrustBadge icon="🚚">World Express</TrustBadge>
+              <TrustBadge icon="↩️">{t(dict, 'form.weCall')}</TrustBadge>
             </div>
           </div>
         </div>
